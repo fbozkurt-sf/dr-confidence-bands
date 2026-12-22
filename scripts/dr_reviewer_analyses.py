@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Reviewer-oriented supplementary analyses for:
-An Explainable Machine Learning Framework for Automated Diabetic Retinopathy
-Detection Using Retinal Image Features
+Supplementary analyses for:
+Confidence-band representation of multi-threshold lesion counts and validation-induced
+optimism in diabetic retinopathy sign classification (Diabetic Retinopathy Debrecen)
 
 This script does NOT change the main analysis (dr_analysis.py). It re-uses the
-same data, preprocessing, models and seed, and adds the analyses reviewers
-typically request:
+same data, preprocessing, models and seed, and adds the following
+supplementary analyses:
 
   A. Repeated stratified CV (10 x 5) for all 8 configurations, with balanced
      accuracy, MCC and Brier score added, and corrected resampled t-tests
@@ -41,7 +41,7 @@ from pathlib import Path
 # 0. CONFIGURATION
 # ---------------------------------------------------------------------------
 DATA_PATH = Path(r"C:\diabetic\messidor_features.arff")
-OUT_DIR = Path(r"C:\diabetic\DR_Results_Claude\reviewer_analyses")
+OUT_DIR = Path(r"C:\diabetic\DR_results\reviewer_analyses")
 
 BEST_MODEL = "XGBoost"      # best configuration of the main analysis
 BEST_FS = "RFE"
@@ -341,7 +341,7 @@ def tuning_space(name: str) -> dict:
 # ---------------------------------------------------------------------------
 def main() -> None:
     global N_REPEATS, TUNING_ITER, N_BOOT
-    parser = argparse.ArgumentParser(description="Reviewer-oriented supplementary analyses")
+    parser = argparse.ArgumentParser(description="Supplementary analyses")
     parser.add_argument("--data", type=Path, default=DATA_PATH)
     parser.add_argument("--out", type=Path, default=OUT_DIR)
     parser.add_argument("--quick", action="store_true", help="fast test run (fewer repeats)")
@@ -686,7 +686,7 @@ def main() -> None:
                  f" PPV {r.PPV:.3f}, NPV {r.NPV:.3f}")
     S.append("")
 
-    title = "REVIEWER-ORIENTED SUPPLEMENTARY ANALYSES"
+    title = "SUPPLEMENTARY ANALYSES"
     text = "\n".join([title, "=" * len(title), f"Data: {args.data}",
                       f"Settings: repeated CV {N_REPEATS}x{N_SPLITS}; tuning {TUNING_ITER} candidates x "
                       f"{TUNING_INNER_SPLITS}-fold inner CV; bootstrap {N_BOOT}; seed {RANDOM_STATE}"

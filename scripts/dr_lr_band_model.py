@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Interpretable final model (logistic regression with microaneurysm confidence bands) for:
-An Explainable Machine Learning Framework for Automated Diabetic Retinopathy
-Detection Using Retinal Image Features
+Confidence-band representation of multi-threshold lesion counts and validation-induced
+optimism in diabetic retinopathy sign classification (Diabetic Retinopathy Debrecen)
 
 Plain L2 logistic regression (LR) discriminated as well as LR with engineered
 features and much better than the tree ensembles, but its coefficients are
@@ -38,7 +38,7 @@ import warnings
 from pathlib import Path
 
 DATA_PATH = Path(r"C:\diabetic\messidor_features.arff")
-OUT_DIR = Path(r"C:\diabetic\DR_Results_Claude\final_model_LR_band")
+OUT_DIR = Path(r"C:\diabetic\DR_results\final_model_LR_band")
 
 RANDOM_STATE = 42
 N_SPLITS = 5

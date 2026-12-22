@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-An Explainable Machine Learning Framework for Automated Diabetic Retinopathy
-Detection Using Retinal Image Features
+Confidence-band representation of multi-threshold lesion counts and validation-induced
+optimism in diabetic retinopathy sign classification (Diabetic Retinopathy Debrecen)
 ===========================================================================
 
 Data : UCI Diabetic Retinopathy Debrecen (Messidor features), ARFF file
@@ -860,8 +860,8 @@ def main() -> None:
     summary += ["8. RESULTS PARAGRAPH (draft for the manuscript, generated from the actual results)",
                 results_en, ""]
 
-    title = ("An Explainable Machine Learning Framework for Automated Diabetic Retinopathy "
-             "Detection Using Retinal Image Features")
+    title = ("Confidence-band representation of multi-threshold lesion counts and validation-induced "
+             "optimism in diabetic retinopathy sign classification")
     text = "\n".join([title, "ANALYSIS SUMMARY", "=" * len(title), ""] + summary)
     (out_dir / "analysis_summary.txt").write_text(text, encoding="utf-8")
     log("  saved: analysis_summary.txt")

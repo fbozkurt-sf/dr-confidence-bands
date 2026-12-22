@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Diabetic retinopathy (UCI Debrecen) - two additional analyses requested in review
+Diabetic retinopathy (UCI Debrecen) - two additional analyses
 
 A. Nested model selection over the EIGHT PRESPECIFIED configurations of the primary
    comparison (RF, SVM, XGBoost, LightGBM x {all features, RFECV}).
@@ -44,7 +44,7 @@ from xgboost import XGBClassifier
 warnings.filterwarnings("ignore")
 
 DATA_PATH = Path(r"C:\diabetic\messidor_features.arff")
-OUT_DIR = Path(r"C:\diabetic\DR_Results_Claude\nested_primary_and_provenance")
+OUT_DIR = Path(r"C:\diabetic\DR_results\nested_primary_and_provenance")
 RS = 42
 N_SPLITS, INNER_SPLITS, N_REPEATS = 5, 5, 10
 RFE_INNER, RFE_MIN = 5, 3

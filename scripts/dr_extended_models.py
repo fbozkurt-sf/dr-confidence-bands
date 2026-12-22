@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Extended model comparison for:
-An Explainable Machine Learning Framework for Automated Diabetic Retinopathy
-Detection Using Retinal Image Features
+Confidence-band representation of multi-threshold lesion counts and validation-induced
+optimism in diabetic retinopathy sign classification (Diabetic Retinopathy Debrecen)
 
 Tests whether other, predefined methods discriminate better than the reference
 model of the paper (XGBoost with RFECV), WITHOUT optimistic selection bias:
@@ -43,7 +43,7 @@ import warnings
 from pathlib import Path
 
 DATA_PATH = Path(r"C:\diabetic\messidor_features.arff")
-OUT_DIR = Path(r"C:\diabetic\DR_Results_Claude\extended_models")
+OUT_DIR = Path(r"C:\diabetic\DR_results\extended_models")
 
 RANDOM_STATE = 42
 N_SPLITS = 5

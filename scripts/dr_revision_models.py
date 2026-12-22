@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-Revision analyses requested by the advisor (Diabetic Retinopathy Debrecen dataset)
+Representation experiment and interpretable non-linear models (Diabetic Retinopathy Debrecen dataset)
 
 Primary feature set: 17 features (AMFM_result and pre_screening excluded); --feature-set 19 repeats
 everything with all 19 features as a sensitivity analysis.
 
-  A. Mechanism test (advisor item 2): do tree ensembles improve when the cumulative microaneurysm
+  A. Mechanism test: do tree ensembles improve when the cumulative microaneurysm
      (MA) counts are given as confidence-band counts?  XGBoost and LightGBM with raw MA counts vs
      with MA bands (and with MA + exudate bands).
-  B. Non-linear but interpretable models (item 3): Explainable Boosting Machine (EBM) and
+  B. Non-linear but interpretable models: Explainable Boosting Machine (EBM) and
      spline logistic regression, compared with LR-band.
-  C. Exudate representation (item 5): LR-band with log-transformed exudates and with exudate
+  C. Exudate representation: LR-band with log-transformed exudates and with exudate
      bands (EX_1 - EX_2, ..., EX_8).
-  D. Monotone-constrained XGBoost (item 4): signs of the constraints are estimated inside each
+  D. Monotone-constrained XGBoost: signs of the constraints are estimated inside each
      training set (Spearman correlation with the label), never from test data.
   E. All candidates: 10 x 5 repeated stratified CV, corrected resampled t-tests (Nadeau & Bengio)
      against LR-band (Holm within each metric), and nested model selection among all candidates
@@ -53,7 +53,7 @@ from xgboost import XGBClassifier
 warnings.filterwarnings("ignore")
 
 DATA_PATH = Path(r"C:\diabetic\messidor_features.arff")
-OUT_DIR = Path(r"C:\diabetic\DR_Results_Claude\revision_models")
+OUT_DIR = Path(r"C:\diabetic\DR_results\revision_models")
 RS = 42
 N_SPLITS, N_REPEATS = 5, 10
 TUNING_ITER, TUNING_INNER, SEL_INNER = 15, 3, 3
