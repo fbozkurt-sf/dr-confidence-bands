@@ -1,4 +1,5 @@
 # Confidence-band representation of multi-threshold lesion counts and validation-induced optimism (Diabetic Retinopathy Debrecen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25516315.svg)](https://doi.org/10.5281/zenodo.25516315)
 
 Code accompanying the manuscript *Confidence-Band Representation of Multi-Threshold Lesion Counts and Validation-Induced Optimism in Diabetic Retinopathy Sign Classification* (Bozkurt F., in preparation).
 
